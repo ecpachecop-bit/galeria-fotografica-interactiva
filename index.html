@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galería interactiva: pasa el ratón sobre una foto para ampliarla y leer su descripción.">
+  <title>Galería fotográfica interactiva</title>
+  <link rel="stylesheet" href="css/gallery.css">
+  <script src="js/gallery.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Galería fotográfica interactiva</h1>
+      <p>Tres momentos con Bacon</p>
+    </header>
+
+    <!-- El id original del ejemplo es "image", aunque la consigna lo traduzca. -->
+    <div id="image" role="status" aria-live="polite">Pase el ratón por encima de una imagen para mostrarla aquí</div>
+
+    <div class="miniaturas" aria-label="Fotos de la galería">
+      <!-- this representa la imagen que recibe el evento. -->
+      <img class="preview" src="imagenes/bacon.jpg" alt="Bacon con un pañuelo rojo"
+        tabindex="0" onmouseover="upDate(this)" onmouseout="unDo()"
+        onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="imagenes/bacon2.JPG" alt="Bacon descansando con su amigo"
+        tabindex="0" onmouseover="upDate(this)" onmouseout="unDo()"
+        onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="imagenes/bacon3.jpg" alt="Bacon cuando era cachorro"
+        tabindex="0" onmouseover="upDate(this)" onmouseout="unDo()"
+        onfocus="upDate(this)" onblur="unDo()">
+    </div>
+
+    <p class="ayuda">También puede recorrer las fotos con la tecla Tab.</p>
+  </main>
+  <footer>
+    Basado en <a href="https://codepen.io/ColleenEMc/pen/wKYxZa">Gallery Homework de Colleen van Lent</a>.
+  </footer>
+</body>
+</html>
