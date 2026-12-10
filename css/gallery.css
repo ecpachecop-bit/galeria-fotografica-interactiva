@@ -1,0 +1,67 @@
+/* Se conservan el gris, el violeta y los bordes negros del ejemplo. */
+:root {
+  --fondo: #b3b3b3;
+  --violeta: #7952dc;
+  --tinta: #17131f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 28px 20px 24px;
+  background-color: var(--fondo);
+  color: var(--tinta);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main { max-width: 920px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 24px; }
+h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.1rem); }
+header p { margin: 0; font-size: 1rem; }
+
+#image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 575px);
+  height: 390px;
+  padding: 24px;
+  margin: 0 auto 28px;
+  border: 5px solid black;
+  background-color: var(--violeta);
+  background-image: url('');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  color: white;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 0 1px 3px black, 0 0 5px black;
+}
+
+.miniaturas { display: flex; justify-content: space-evenly; gap: 24px; }
+.preview {
+  display: block;
+  width: 130px;
+  height: 140px;
+  border: 6px solid black;
+  object-fit: cover;
+  cursor: pointer;
+}
+.preview:hover, .preview:focus-visible {
+  outline: 3px solid #442087;
+  outline-offset: 4px;
+}
+.ayuda { text-align: center; margin: 24px 0; font-size: 1rem; }
+footer { text-align: center; font-size: 0.875rem; line-height: 1.6; }
+a { color: #30165d; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid #442087; outline-offset: 3px; }
+
+@media (max-width: 480px) {
+  body { padding: 24px 14px; }
+  #image { height: 320px; padding: 16px; font-size: 1.15rem; }
+  .miniaturas { gap: 14px; }
+  .preview { width: calc((100% - 28px) / 3); height: 104px; border-width: 4px; }
+}
